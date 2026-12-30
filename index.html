@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- This line makes the site fit phone screens. Leave it as is. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT ME: the name shown on the browser tab -->
+  <title>Ellie &amp; Jaiden | May 30, 2027</title>
+
+  <!-- Loads the heading font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap">
+
+  <!-- Loads our colors, fonts and layout -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== MENU BAR (stays at the top while scrolling) ===== -->
+  <header class="menu-bar">
+
+    <!-- EDIT ME: your names -->
+    <a class="names" href="index.html">Ellie &amp; Jaiden</a>
+
+    <!-- RSVP button 1 of 3. The "#" is a stand-in until we build the RSVP page. -->
+    <a class="button menu-rsvp" href="#">RSVP</a>
+
+    <!-- The plus button. It only shows on phones and small screens. -->
+    <button class="plus-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-links"></button>
+
+    <!-- EDIT ME: menu links. The words between > and </a> are what guests see. -->
+    <nav class="menu-links" id="menu-links" aria-label="Main menu">
+      <a href="#schedule">Schedule</a>
+      <a href="#location">Location</a>
+      <a href="#">Registry</a>
+      <a href="#">FAQs</a>
+
+      <!-- RSVP button 2 of 3. Only shows inside the phone menu. -->
+      <a class="button phone-menu-rsvp" href="#">RSVP</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== MAIN SECTION: date, photos, welcome ===== -->
+    <section class="main-section">
+
+      <div class="main-photo">
+        <!-- EDIT ME: your wedding date -->
+        <h1 class="big-date">5 · 30 · 27</h1>
+
+        <!-- EDIT ME: main photo (tall).
+             1. Put your photo in a folder named "photos".
+             2. Replace the whole <div ...>...</div> line below with:
+                <img class="photo" src="photos/main.jpg" alt="Ellie and Jaiden">
+             The two smaller photos further down work the same way. -->
+        <div class="photo placeholder">Main photo</div>
+      </div>
+
+      <div class="welcome">
+        <!-- EDIT ME: welcome line -->
+        <p>Good food, great people, and one very big yes. Come celebrate with us!</p>
+
+        <!-- RSVP button 3 of 3 -->
+        <a class="button" href="#">RSVP</a>
+      </div>
+
+      <!-- EDIT ME: small photo 1 (left side on a computer) -->
+      <div class="small-photo left">
+        <div class="photo placeholder">Photo 2</div>
+      </div>
+
+      <!-- EDIT ME: small photo 2 (right side on a computer) -->
+      <div class="small-photo right">
+        <div class="photo placeholder">Photo 3</div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===== PHONE MENU: opens and closes it. No need to edit. ===== -->
+  <script>
+    const menuBar = document.querySelector('.menu-bar');
+    const plusButton = document.querySelector('.plus-button');
+
+    function setMenu(open) {
+      menuBar.classList.toggle('open', open);
+      document.body.classList.toggle('menu-is-open', open);
+      plusButton.setAttribute('aria-expanded', open);
+    }
+
+    // Tap the plus to open, tap again to close
+    plusButton.addEventListener('click', () => setMenu(!menuBar.classList.contains('open')));
+
+    // Tapping any link closes the menu
+    document.querySelectorAll('.menu-links a').forEach(link => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    // The Escape key closes it too
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuBar.classList.contains('open')) {
+        setMenu(false);
+        plusButton.focus();
+      }
+    });
+  </script>
+</body>
+</html>
