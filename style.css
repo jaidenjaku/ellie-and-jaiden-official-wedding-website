@@ -345,6 +345,129 @@ button:focus-visible {
 .panel .dark-button:hover { background: var(--background); }
 
 
+/* ===== RSVP PAGE ===== */
+[hidden] { display: none !important; }
+
+.rsvp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 100svh;
+  padding: 3.5rem 1rem 5rem;
+  background: var(--sand);
+  text-align: center;
+}
+.rsvp-message {
+  max-width: 34rem;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* The pale box around the form */
+.rsvp-box {
+  display: grid;
+  gap: 2rem;
+  width: 100%;
+  max-width: 38rem;
+  margin-top: 1rem;
+  padding: 2rem 1.5rem;
+  background: var(--background);
+  text-align: left;
+}
+
+.rsvp-box fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.rsvp-box legend { padding: 0; }
+.rsvp-box legend,
+.rsvp-box label { font-weight: 500; }
+
+/* Text boxes are a single line, like the example */
+.rsvp-box input[type="text"],
+.rsvp-box input[type="email"] {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--text);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+.rsvp-box input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Yes / No choices. The whole row can be tapped. */
+.rsvp-box .choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.choice input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--text);
+}
+
+.guest-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.guest-row label { flex: 1; min-width: 0; }
+
+.text-button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+#add-guest { margin-top: 0.75rem; }
+
+.send-button {
+  justify-self: center;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.send-button:disabled { opacity: 0.6; cursor: wait; }
+.send-error { margin: 0; font-weight: 700; text-align: center; }
+
+.thank-you { text-align: center; }
+.thank-you:focus { outline: none; }
+.thank-you p { margin: 0; font-size: 1.25rem; }
+.thank-you .test-note { font-size: 1rem; font-weight: 700; }
+
+/* First and last name sit side by side when there's room */
+.two-columns { display: grid; gap: 2rem 1.5rem; }
+@media (min-width: 600px) {
+  .two-columns { grid-template-columns: 1fr 1fr; }
+  .rsvp-box { padding: 2.5rem; }
+}
+
+
 /* =========================================================
    COMPUTER LAYOUT
    Only used when the screen is at least 1150 pixels wide.
@@ -471,4 +594,6 @@ button:focus-visible {
   .panel .big-heading { font-size: clamp(3.25rem, 4.4vw, 6rem); }
   .panel p { font-size: clamp(1.0625rem, 1.1vw, 1.375rem); max-width: 26em; }
   .panel .attire { font-size: clamp(1.125rem, 1.2vw, 1.5rem); }
+
+  .rsvp { min-height: var(--full-screen); }
 }

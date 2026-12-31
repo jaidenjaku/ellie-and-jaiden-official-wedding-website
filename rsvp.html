@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- This line makes the site fit phone screens. Leave it as is. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT ME: the name shown on the browser tab -->
+  <title>RSVP | Ellie &amp; Jaiden</title>
+
+  <!-- Loads the heading font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap">
+
+  <!-- Loads our colors, fonts and layout -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== MENU BAR (stays at the top while scrolling) ===== -->
+  <header class="menu-bar">
+
+    <!-- EDIT ME: your names -->
+    <a class="names" href="index.html">Ellie &amp; Jaiden</a>
+
+    <!-- RSVP button 1 of 3. -->
+    <a class="button menu-rsvp" href="rsvp.html">RSVP</a>
+
+    <!-- The plus button. It only shows on phones and small screens. -->
+    <button class="plus-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-links"></button>
+
+    <!-- EDIT ME: menu links. The words between > and </a> are what guests see. -->
+    <nav class="menu-links" id="menu-links" aria-label="Main menu">
+      <a href="index.html#schedule">Schedule</a>
+      <a href="index.html#location">Location</a>
+      <a href="index.html#registry">Registry</a>
+      <a href="#">FAQs</a>
+
+      <!-- RSVP button 2 of 3. Only shows inside the phone menu. -->
+      <a class="button phone-menu-rsvp" href="rsvp.html">RSVP</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== RSVP SECTION ===== -->
+    <section class="rsvp">
+
+      <h1 class="big-heading">RSVP</h1>
+
+      <!-- EDIT ME: RSVP message and deadline -->
+      <p class="rsvp-message">We can't wait to celebrate with you! Please let us know if you can make it by <strong>April 1st, 2027</strong>.</p>
+
+      <!-- ===== THE FORM ===== -->
+      <form class="rsvp-box" id="rsvp-form">
+
+        <div class="two-columns">
+          <label>First name
+            <input type="text" name="firstName" autocomplete="given-name" required>
+          </label>
+          <label>Last name
+            <input type="text" name="lastName" autocomplete="family-name" required>
+          </label>
+        </div>
+
+        <label>Email
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+
+        <fieldset>
+          <legend>Will you be there?</legend>
+          <label class="choice"><input type="radio" name="attending" value="Yes" required> Yes, count me in!</label>
+          <label class="choice"><input type="radio" name="attending" value="No"> Sadly, I can't make it</label>
+        </fieldset>
+
+        <!-- Only shows after a guest picks "Yes, count me in!" -->
+        <fieldset id="bringing-question" hidden disabled>
+          <legend>Are you bringing anyone?</legend>
+          <label class="choice"><input type="radio" name="bringing" value="Yes" required> Yes</label>
+          <label class="choice"><input type="radio" name="bringing" value="No"> No, just me</label>
+        </fieldset>
+
+        <!-- Only shows after a guest says they're bringing someone -->
+        <fieldset id="guest-names" hidden disabled>
+          <legend>Who's coming with you?</legend>
+          <div id="guest-list"></div>
+          <button class="text-button" type="button" id="add-guest">+ Add another guest</button>
+        </fieldset>
+
+        <!-- EDIT ME: only shows if an RSVP doesn't go through -->
+        <p class="send-error" id="send-error" role="alert" hidden>Sorry, that didn't go through. Please check your internet and press Send again.</p>
+
+        <button class="button send-button" type="submit">Send</button>
+      </form>
+
+      <!-- Replaces the form after Send is pressed -->
+      <div class="rsvp-box thank-you" id="thank-you" tabindex="-1" hidden>
+        <!-- EDIT ME: thank-you messages -->
+        <p id="thanks-yes">Yay! We can't wait to see you on May 30th.</p>
+        <p id="thanks-no">We'll miss you! Thank you for letting us know.</p>
+
+        <!-- Only shows until the Google Sheet is connected -->
+        <p class="test-note" id="test-note">TEST MODE: this RSVP was not saved.</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Opens and closes the phone menu -->
+  <script src="menu.js"></script>
+
+  <!-- Makes the RSVP form work -->
+  <script src="rsvp.js"></script>
+</body>
+</html>

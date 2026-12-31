@@ -24,8 +24,8 @@
     <!-- EDIT ME: your names -->
     <a class="names" href="index.html">Ellie &amp; Jaiden</a>
 
-    <!-- RSVP button 1 of 3. The "#" is a stand-in until we build the RSVP page. -->
-    <a class="button menu-rsvp" href="#">RSVP</a>
+    <!-- RSVP button 1 of 3. -->
+    <a class="button menu-rsvp" href="rsvp.html">RSVP</a>
 
     <!-- The plus button. It only shows on phones and small screens. -->
     <button class="plus-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-links"></button>
@@ -38,7 +38,7 @@
       <a href="#">FAQs</a>
 
       <!-- RSVP button 2 of 3. Only shows inside the phone menu. -->
-      <a class="button phone-menu-rsvp" href="#">RSVP</a>
+      <a class="button phone-menu-rsvp" href="rsvp.html">RSVP</a>
     </nav>
   </header>
 
@@ -64,7 +64,7 @@
         <p>Good food, great people, and one very big yes. Come celebrate with us!</p>
 
         <!-- RSVP button 3 of 3 -->
-        <a class="button" href="#">RSVP</a>
+        <a class="button" href="rsvp.html">RSVP</a>
       </div>
 
       <!-- EDIT ME: small photo 1 (left side on a computer) -->
@@ -170,32 +170,7 @@
 
   </main>
 
-  <!-- ===== PHONE MENU: opens and closes it. No need to edit. ===== -->
-  <script>
-    const menuBar = document.querySelector('.menu-bar');
-    const plusButton = document.querySelector('.plus-button');
-
-    function setMenu(open) {
-      menuBar.classList.toggle('open', open);
-      document.body.classList.toggle('menu-is-open', open);
-      plusButton.setAttribute('aria-expanded', open);
-    }
-
-    // Tap the plus to open, tap again to close
-    plusButton.addEventListener('click', () => setMenu(!menuBar.classList.contains('open')));
-
-    // Tapping any link closes the menu
-    document.querySelectorAll('.menu-links a').forEach(link => {
-      link.addEventListener('click', () => setMenu(false));
-    });
-
-    // The Escape key closes it too
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && menuBar.classList.contains('open')) {
-        setMenu(false);
-        plusButton.focus();
-      }
-    });
-  </script>
+  <!-- Opens and closes the phone menu -->
+  <script src="menu.js"></script>
 </body>
 </html>
