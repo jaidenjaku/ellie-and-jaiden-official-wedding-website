@@ -319,6 +319,32 @@ button:focus-visible {
 .venue-address a:hover { text-decoration-thickness: 2px; }
 
 
+/* ===== REGISTRY AND DRESS CODE SECTION ===== */
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 5rem 1.5rem;
+  text-align: center;
+}
+.registry   { background: var(--blush); }
+.dress-code { background: var(--sand); }
+
+.panel p {
+  max-width: 26rem;
+  margin: 0;
+  text-wrap: balance;
+}
+.panel .attire {
+  font-size: 1.125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.panel .dark-button:hover { background: var(--background); }
+
+
 /* =========================================================
    COMPUTER LAYOUT
    Only used when the screen is at least 1150 pixels wide.
@@ -430,4 +456,19 @@ button:focus-visible {
   .location .button { grid-column: 1 / -1; grid-row: 3; margin-top: 0.5rem; }
   .venue-name,
   .venue-address { font-size: clamp(1.125rem, 1.2vw, 1.5rem); }
+
+  /* Registry and dress code: two halves, side by side */
+  .details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: var(--full-screen);
+  }
+  /* Starting both halves at the same height keeps the headings level */
+  .panel {
+    justify-content: flex-start;
+    padding: calc(var(--full-screen) * 0.28) 3rem 3rem;
+  }
+  .panel .big-heading { font-size: clamp(3.25rem, 4.4vw, 6rem); }
+  .panel p { font-size: clamp(1.0625rem, 1.1vw, 1.375rem); max-width: 26em; }
+  .panel .attire { font-size: clamp(1.125rem, 1.2vw, 1.5rem); }
 }
