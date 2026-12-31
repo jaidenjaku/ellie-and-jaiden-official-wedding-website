@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- This line makes the site fit phone screens. Leave it as is. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT ME: the name shown on the browser tab -->
+  <title>FAQs | Ellie &amp; Jaiden</title>
+
+  <!-- Loads the heading font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap">
+
+  <!-- Loads our colors, fonts and layout -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== MENU BAR (stays at the top while scrolling) ===== -->
+  <header class="menu-bar">
+
+    <!-- EDIT ME: your names -->
+    <a class="names" href="index.html">Ellie &amp; Jaiden</a>
+
+    <!-- RSVP button 1 of 3. -->
+    <a class="button menu-rsvp" href="rsvp.html">RSVP</a>
+
+    <!-- The plus button. It only shows on phones and small screens. -->
+    <button class="plus-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-links"></button>
+
+    <!-- EDIT ME: menu links. The words between > and </a> are what guests see. -->
+    <nav class="menu-links" id="menu-links" aria-label="Main menu">
+      <a href="index.html#schedule">Schedule</a>
+      <a href="index.html#location">Location</a>
+      <a href="index.html#registry">Registry</a>
+      <a href="faqs.html">FAQs</a>
+
+      <!-- RSVP button 2 of 3. Only shows inside the phone menu. -->
+      <a class="button phone-menu-rsvp" href="rsvp.html">RSVP</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== FAQS SECTION ===== -->
+    <section class="faqs">
+
+      <h1 class="big-heading">FAQs</h1>
+
+      <!-- EDIT ME: welcome line -->
+      <p class="faqs-message">Everything you need to know before the big day. Tap a question to see the answer.</p>
+
+      <!-- EDIT ME: questions and answers.
+           Each question is one block, from <details> to </details>.
+           The question goes in <summary> and the answer goes in <p>.
+           To add one, copy a whole block. To remove one, delete the whole block. -->
+      <div class="faq-list">
+
+        <h2>RSVP &amp; Arrival</h2>
+
+        <details>
+          <summary>When is the RSVP deadline?</summary>
+          <p>Please <a href="rsvp.html">RSVP</a> by April 1, 2027.</p>
+        </details>
+
+        <details>
+          <summary>What time should I arrive?</summary>
+          <p>Please arrive by 4:45 PM so you have time to find a seat. The ceremony begins promptly at 5:30 PM. The bar opens at 4:30 PM.</p>
+        </details>
+
+        <details>
+          <summary>Is there parking?</summary>
+          <p>Yes! Pull into the long driveway, and someone will guide you to a spot.</p>
+        </details>
+
+        <details>
+          <summary>Where should out-of-town guests stay?</summary>
+          <!-- EDIT ME: hotel name, website link, address and discount code -->
+          <p>You're welcome to stay at any nearby hotel. We have a 15% off discount code for this one close by:</p>
+          <p>
+            <a href="https://www.marriott.com/en-us/hotels/bwirh-residence-inn-baltimore-hunt-valley/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0" target="_blank" rel="noopener">Residence Inn by Marriott Baltimore Hunt Valley</a>
+          </p>
+          <p>
+            <!-- If the address changes, update the words AND the map link -->
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Residence+Inn+Baltimore+Hunt+Valley,+45+Schilling+Rd,+Hunt+Valley,+MD+21031" target="_blank" rel="noopener">45 Schilling Rd, Hunt Valley, MD 21031</a>
+          </p>
+          <p>
+            Discount code: <strong>W14</strong>
+          </p>
+          <p class="steps-title">To use the code:</p>
+          <ol>
+            <li>Tap the hotel's name above to open its website, then pick your dates.</li>
+            <li>Open the <strong>Special Rates</strong> menu, next to the dates and rooms.</li>
+            <li>Choose <strong>Corp/Promo Code</strong> and type <strong>W14</strong>.</li>
+            <li>Press <strong>Done</strong>, then <strong>View Rates</strong>.</li>
+          </ol>
+          <p>Please note that we haven't reserved any rooms. The code only gives you a discount, so you'll need to book your own room.</p>
+        </details>
+
+        <h2>The Day</h2>
+
+        <details>
+          <summary>Will the ceremony be indoors or outdoors?</summary>
+          <p>The ceremony will be outdoors. Dinner and dancing will be under a tent.</p>
+        </details>
+
+        <details>
+          <summary>What if it rains?</summary>
+          <p>We're getting married rain or shine! A little rain will just make it more memorable, and we may move the tent to help keep you dry during the ceremony.</p>
+        </details>
+
+        <details>
+          <summary>Can I bring my kids?</summary>
+          <p>Absolutely! There will be plenty of games and activities for them. Please add each child as a guest on the <a href="rsvp.html">RSVP form</a> so we can count them.</p>
+        </details>
+
+        <details>
+          <summary>Are there any colors we should avoid wearing?</summary>
+          <p>Please avoid white. Otherwise, wear whatever makes you feel confident and comfortable.</p>
+        </details>
+
+        <details>
+          <summary>Can I take photos during the ceremony?</summary>
+          <p>Yes, please do! We'd love for you to share your favorites with us afterward.</p>
+        </details>
+
+        <details>
+          <summary>Who do I contact with questions?</summary>
+          <p>Email Jaiden at <a href="mailto:jaidenjakubo@gmail.com">jaidenjakubo@gmail.com</a>.</p>
+        </details>
+
+      </div>
+
+      <!-- EDIT ME: closing message -->
+      <div class="faqs-end">
+        <p>All set? Let us know you're coming!</p>
+        <a class="button" href="rsvp.html">RSVP</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Opens and closes the phone menu -->
+  <script src="menu.js"></script>
+</body>
+</html>

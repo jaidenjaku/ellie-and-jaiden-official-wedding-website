@@ -468,6 +468,83 @@ button:focus-visible {
 }
 
 
+/* ===== FAQS PAGE ===== */
+.faqs {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 5rem;
+  text-align: center;
+}
+.faqs .big-heading { text-transform: none; }   /* keeps the small "s" in FAQs */
+.faqs-message {
+  margin: 1.5rem auto 0;
+  max-width: 28rem;
+  text-wrap: balance;
+}
+
+.faq-list { text-align: left; }
+.faq-list h2 {
+  margin: 3.5rem 0 1rem;
+  font-family: var(--heading-font);
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+/* Lines between the questions */
+.faq-list details { border-top: 1px solid var(--apricot); }
+.faq-list details:has(+ h2),
+.faq-list details:last-of-type { border-bottom: 1px solid var(--apricot); }
+
+/* The question. The whole row can be tapped. */
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  font-size: 1.125rem;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.faq-list summary:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* The plus sign. It turns into an X when the answer is open. */
+.faq-list summary::after {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background:
+    linear-gradient(var(--text), var(--text)) center / 100% 1.5px no-repeat,
+    linear-gradient(var(--text), var(--text)) center / 1.5px 100% no-repeat;
+  transition: transform 0.25s;
+}
+.faq-list details[open] summary::after { transform: rotate(45deg); }
+
+/* The answer */
+.faq-list details p {
+  margin: 0;
+  padding: 0 2.75rem 1.5rem 0;
+  overflow-wrap: anywhere;
+}
+
+/* Numbered steps inside an answer */
+.faq-list details .steps-title { padding-bottom: 0.5rem; }
+.faq-list ol {
+  margin: 0;
+  padding: 0 2.75rem 1.5rem 1.5rem;
+}
+.faq-list li { padding: 0 0 0.5rem 0.25rem; }
+
+.faqs-end { margin-top: 4rem; }
+.faqs-end p { margin: 0 0 1.5rem; }
+
+
 /* =========================================================
    COMPUTER LAYOUT
    Only used when the screen is at least 1150 pixels wide.
