@@ -335,6 +335,21 @@ button:focus-visible {
 .registry   { background: var(--blush); }
 .dress-code { background: var(--sand); }
 
+/* Faded photo behind the dress code */
+.dress-code {
+  position: relative;
+  isolation: isolate;
+}
+.dress-code::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;                       /* keeps the photo behind the words */
+  background: url("photos/loafers.jpg") center 80% / cover;
+  mix-blend-mode: multiply;          /* lets the sand color show through */
+  opacity: 0.25;                     /* EDIT ME: 0 is invisible, 1 is full strength */
+}
+
 .panel p {
   max-width: 26rem;
   margin: 0;
