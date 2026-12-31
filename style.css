@@ -57,6 +57,17 @@ button:focus-visible {
 }
 .button:hover { background: var(--apricot); }
 
+/* Dark version, so coral is only used for RSVP */
+.dark-button {
+  background: var(--text);
+  color: var(--background);
+  text-transform: uppercase;
+}
+.dark-button:hover {
+  background: var(--sand);
+  color: var(--text);
+}
+
 
 /* =========================================================
    PHONE LAYOUT
@@ -277,6 +288,37 @@ button:focus-visible {
 }
 
 
+/* ===== LOCATION SECTION ===== */
+.location {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  padding: 5rem 1.5rem;
+  text-align: center;
+}
+
+/* Pulls the photo up so the heading overlaps the top of it */
+.location .big-heading {
+  position: relative;
+  z-index: 1;
+  margin-bottom: calc(-0.55em - 1.5rem);
+}
+
+.venue-photo { width: min(68vw, 24rem); }
+.venue-photo .photo { aspect-ratio: 4 / 5; }
+.venue-photo .placeholder { background: var(--blush); }
+
+.venue-name,
+.venue-address {
+  margin: 0;
+  font-size: 1.125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.venue-address a { text-underline-offset: 0.3em; }
+.venue-address a:hover { text-decoration-thickness: 2px; }
+
+
 /* =========================================================
    COMPUTER LAYOUT
    Only used when the screen is at least 1150 pixels wide.
@@ -370,4 +412,22 @@ button:focus-visible {
     border-top: 0;
     border-left: 1px solid var(--apricot);
   }
+
+  /* Location: name | photo | address, with the button below */
+  .location {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    align-content: center;
+    min-height: var(--full-screen);
+    max-width: min(100rem, var(--photo-width) * 4.2);
+    margin: 0 auto;
+    padding: 1.5rem 3rem;
+  }
+  .location .big-heading { grid-column: 1 / -1; grid-row: 1; }
+  .venue-name    { grid-column: 1; grid-row: 2; }
+  .venue-photo   { grid-column: 2; grid-row: 2; width: calc(var(--photo-width) * 0.85); }
+  .venue-address { grid-column: 3; grid-row: 2; }
+  .location .button { grid-column: 1 / -1; grid-row: 3; margin-top: 0.5rem; }
+  .venue-name,
+  .venue-address { font-size: clamp(1.125rem, 1.2vw, 1.5rem); }
 }
