@@ -18,6 +18,17 @@
 /* ===== BASICS ===== */
 * { box-sizing: border-box; }
 
+/* Menu links glide to their section and stop below the menu bar */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+/* No gliding for guests who turned off motion on their device */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 body {
   margin: 0;
   background: var(--background);
@@ -215,14 +226,78 @@ button:focus-visible {
 .right .placeholder { background: var(--apricot); }
 
 
+/* ===== SCHEDULE SECTION ===== */
+.schedule {
+  padding: 5rem 1.5rem;
+  background: var(--text);        /* near-black background */
+  color: var(--background);       /* off-white words */
+  text-align: center;
+}
+
+.small-heading {
+  margin: 0 0 0.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.big-heading {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: clamp(2.5rem, 11vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* On phones, events stack with a thin line between them */
+.events {
+  max-width: 20rem;
+  margin: 2rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+.events li { padding: 1.5rem 0; }
+.events li + li { border-top: 1px solid var(--apricot); }
+
+.time,
+.event { display: block; }
+
+.time {
+  color: var(--sand);
+  font-family: var(--heading-font);
+  font-size: 2.25rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.event {
+  margin-top: 0.25rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+
 /* =========================================================
    COMPUTER LAYOUT
    Only used when the screen is at least 1150 pixels wide.
    ========================================================= */
 @media (min-width: 1150px) {
 
+  /* These sizes make each section fill the screen.
+     100svh means "the full height of the browser window". */
+  :root {
+    --menu-height: 6.25rem;
+    --full-screen: calc(100svh - var(--menu-height));
+
+    /* Main photo: grows with the screen, but never gets too small or too big.
+       The date and the small photos are sized from this, so they grow too. */
+    --photo-width: min(clamp(20rem, 100svh - 22rem, 50rem) * 0.8, 36vw);
+  }
+  html { scroll-padding-top: var(--menu-height); }
+
+
   /* Menu links on the left, names in the center, RSVP on the right */
-  .menu-bar { padding: 1.25rem 3rem; }
+  .menu-bar { height: var(--menu-height); padding: 0 3rem; }
   .plus-button,
   .menu-links .phone-menu-rsvp { display: none; }
 
@@ -254,16 +329,45 @@ button:focus-visible {
   .main-section {
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    max-width: 87.5rem;
+    align-content: center;
+    min-height: var(--full-screen);
+    max-width: min(100rem, var(--photo-width) * 4.2);  /* keeps the side photos near the middle */
     margin: 0 auto;
-    padding: 3rem 3rem 5rem;
+    padding: 1rem 3rem 1.5rem;
   }
-  .main-photo { grid-column: 2; grid-row: 1; }
-  .main-photo .photo { aspect-ratio: 3 / 4; }
-  .big-date { top: 18%; transform: translate(-50%, 0); }
+  .main-photo { grid-column: 2; grid-row: 1; width: var(--photo-width); }
+  .main-photo .photo { aspect-ratio: 4 / 5; }
+  .big-date {
+    top: 18%;
+    transform: translate(-50%, 0);
+    font-size: calc(var(--photo-width) * 0.36);
+  }
   .welcome { grid-row: 2; }
 
-  .small-photo { grid-row: 1; width: min(100%, 12rem); }
+  .small-photo { grid-row: 1; width: max(10rem, var(--photo-width) * 0.42); }
   .left { grid-column: 1; }
   .right { grid-column: 3; justify-self: end; }
+
+  /* Schedule: all events in one row, with the lines between them */
+  .schedule {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--full-screen);
+    padding: 3rem;
+  }
+  .big-heading { font-size: clamp(4.5rem, 5vw, 6.5rem); }
+  .time { font-size: clamp(2.25rem, 2.6vw, 3.25rem); }
+  .events {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 100rem;
+    margin-top: 4rem;
+  }
+  .events li { flex: 1; padding: 0.75rem 0.5rem; }
+  .events li + li {
+    border-top: 0;
+    border-left: 1px solid var(--apricot);
+  }
 }
