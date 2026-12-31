@@ -212,7 +212,10 @@ button:focus-visible {
   aspect-ratio: 2 / 3;     /* tall shape */
   object-fit: cover;       /* fills the shape without stretching the photo */
 }
-.main-photo .photo { aspect-ratio: 4 / 6.5; }
+.main-photo .photo {
+  aspect-ratio: 4 / 6.5;
+  object-position: top;    /* keeps the sky behind the date, trims the bottom */
+}
 
 .welcome {
   grid-column: 1 / -1;
@@ -602,11 +605,12 @@ button:focus-visible {
     max-width: min(100rem, var(--photo-width) * 4.2);  /* keeps the side photos near the middle */
     margin: 0 auto;
     padding: 1rem 3rem 1.5rem;
+    padding-top: clamp(1rem, 100svh - 70rem, 4rem);  /* moves everything down when there's room */
   }
   .main-photo { grid-column: 2; grid-row: 1; width: var(--photo-width); }
   .main-photo .photo { aspect-ratio: 4 / 5; }
   .big-date {
-    top: 18%;
+    top: 1%;               /* a bigger number moves the date down */
     transform: translate(-50%, 0);
     font-size: calc(var(--photo-width) * 0.36);
   }
