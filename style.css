@@ -246,6 +246,29 @@ button:focus-visible {
   background: var(--text);        /* near-black background */
   color: var(--background);       /* off-white words */
   text-align: center;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;                 /* trims any leaves past the edge */
+  padding-bottom: 14.5rem;         /* phones: room for the rose below the times */
+}
+/* The rose. --rose-x and --rose-y are the middle of the flower,
+   and the stem swings around that point when it tilts. */
+.schedule::before {
+  --rose-size: 25rem;
+  --rose-x: calc(50% - 5.5rem);
+  --rose-y: calc(100% - 10.75rem);
+  content: "";
+  position: absolute;
+  left: calc(var(--rose-x) - var(--rose-size) * 0.45);
+  top: calc(var(--rose-y) - var(--rose-size) * 0.3);
+  z-index: -1;                    /* keeps the photo behind the words */
+  width: calc(var(--rose-size) * 0.75);
+  height: var(--rose-size);
+  transform-origin: 60% 30%;
+  rotate: -78deg;                 /* the tilt */
+  background: url("photos/rose.jpg") center / cover;
+  mix-blend-mode: screen;         /* hides the photo's black background */
+  opacity: 0.6;                   /* EDIT ME: 0 is invisible, 1 is full strength */
 }
 
 .small-heading {
@@ -630,6 +653,7 @@ button:focus-visible {
   :root {
     --menu-height: 6.25rem;
     --full-screen: calc(100svh - var(--menu-height));
+    --time-size: clamp(2.25rem, 2.6vw, 3.25rem);   /* schedule times */
 
     /* Main photo: grows with the screen, but never gets too small or too big.
        The date and the small photos are sized from this, so they grow too. */
@@ -699,14 +723,21 @@ button:focus-visible {
     min-height: var(--full-screen);
     padding: 3rem;
   }
+  /* Puts the rose to the right of the last time, so no words sit on it */
+  .schedule::before {
+    --rose-size: calc(var(--full-screen) * 1.12);
+    --rose-x: calc(50% + min(80vw, 100rem) * 0.4 + var(--time-size) * 2.05 + var(--full-screen) * 0.07);
+    --rose-y: 25%;
+    rotate: -29deg;
+  }
   .big-heading { font-size: clamp(4.5rem, 5vw, 6.5rem); }
-  .time { font-size: clamp(2.25rem, 2.6vw, 3.25rem); }
+  .time { font-size: var(--time-size); }
   .events {
     display: flex;
     justify-content: center;
     width: 100%;
-    max-width: 100rem;
-    margin-top: 4rem;
+    max-width: min(80vw, 100rem);
+    margin: 4rem auto 0;
   }
   .events li { flex: 1; padding: 0.75rem 0.5rem; }
   .events li + li {
