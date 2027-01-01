@@ -268,7 +268,7 @@ button:focus-visible {
   rotate: -78deg;                 /* the tilt */
   background: url("photos/rose.jpg") center / cover;
   mix-blend-mode: screen;         /* hides the photo's black background */
-  opacity: 0.6;                   /* EDIT ME: 0 is invisible, 1 is full strength */
+  opacity: 0.88;                  /* EDIT ME: 0 is invisible, 1 is full strength */
 }
 
 .small-heading {
