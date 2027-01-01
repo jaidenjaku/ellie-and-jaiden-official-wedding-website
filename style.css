@@ -335,19 +335,41 @@ button:focus-visible {
 .registry   { background: var(--blush); }
 .dress-code { background: var(--sand); }
 
-/* Faded photo behind the dress code */
+/* Faded photos behind the registry and dress code */
+.registry,
 .dress-code {
   position: relative;
   isolation: isolate;
 }
+.registry::before,
 .dress-code::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;                       /* keeps the photo behind the words */
+  mix-blend-mode: multiply;          /* lets the pink and sand colors show through */
+}
+/* EDIT ME: opacity is how strong each photo looks. 0 is invisible, 1 is full strength. */
+.registry::before {
+  background: url("photos/gift.jpg") center / cover;
+  opacity: 0.25;
+}
+/* Faint "Thank you" in the lower right of the registry */
+.registry { padding-bottom: 9rem; }  /* phones: makes room for it below the button */
+.registry::after {
+  content: "";
+  position: absolute;
+  right: 27%;
+  bottom: 1rem;
+  z-index: -1;                       /* keeps it behind the words */
+  width: 10.5rem;
+  aspect-ratio: 505 / 400;
+  background: url("photos/thank-you.png") center / contain no-repeat;
+  opacity: 0.22;                     /* EDIT ME: 0 is invisible, 1 is full strength */
+}
+.dress-code::before {
   background: url("photos/loafers.jpg") center 80% / cover;
-  mix-blend-mode: multiply;          /* lets the sand color show through */
-  opacity: 0.25;                     /* EDIT ME: 0 is invisible, 1 is full strength */
+  opacity: 0.25;
 }
 
 .panel p {
@@ -686,6 +708,13 @@ button:focus-visible {
   .panel {
     justify-content: flex-start;
     padding: calc(var(--full-screen) * 0.28) 3rem 3rem;
+  }
+  /* Shrinks the "Thank you" on short screens so it stays clear of the button */
+  .registry::after {
+    right: auto;
+    left: 47%;
+    bottom: 10%;
+    width: min(44%, (var(--full-screen) - 15rem) * 0.68);
   }
   .panel .big-heading { font-size: clamp(3.25rem, 4.4vw, 6rem); }
   .panel p { font-size: clamp(1.0625rem, 1.1vw, 1.375rem); max-width: 26em; }
